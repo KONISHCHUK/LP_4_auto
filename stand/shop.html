@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебный магазин</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #162b3c; background: #f2f5f7; font: 18px Arial, sans-serif }
+  header, main { width: min(900px, 92%); margin: 32px auto }
+  header, article { display: flex; align-items: center; gap: 18px }
+  header { padding-bottom: 20px; border-bottom: 2px solid #192f43 }
+  h1 { margin: 40px 0 20px; font-size: 32px }
+  .app_logo { font-weight: bold; letter-spacing: .02em }
+  a { margin-left: auto; color: #116250; text-decoration: none; font-weight: 600 }
+  article { padding: 24px; background: white; border-bottom: 1px solid #d4dfe4 }
+  article strong { flex: 1 }
+  button { cursor: pointer; min-width: 136px; padding: 12px; font: inherit;
+           color: white; background: #146858; border: none; border-radius: 5px }
+  button:disabled { color: #355049; background: #e0eee8 }
+  #continue-shopping { display: inline-block; margin-top: 24px }
+  @media (max-width: 600px) { article { flex-wrap: wrap } article strong { flex-basis: 100% } }
+</style>
+<header>
+  <span class="app_logo">Учебный магазин</span>
+  <a href="/cart" data-test="shopping-cart-link">Корзина <span id="count"></span></a>
+</header>
+<main>
+  <h1></h1>
+  <div id="items"></div>
+  <p role="alert"></p>
+</main>
+<script>
+  const items = document.querySelector('#items');
+  const inCart = location.pathname === '/cart';
+  document.querySelector('h1').textContent = inCart ? 'Корзина' : 'Каталог';
+  function showCount(n) {
+    const badge = document.querySelector('#count');
+    badge.textContent = n || '';
+    if (n) badge.dataset.test = 'shopping-cart-badge';
+  }
+  async function request(path, options) {
+    const response = await fetch('/api/' + path, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    return data;
+  }
+  function showError(error) {
+    document.querySelector('[role=alert]').textContent = error.message;
+  }
+  async function render() {
+    const products = await request('products');
+    const cart = await request('cart');
+    showCount(cart.items.length);
+    for (const name of inCart ? cart.items : Object.keys(products)) {
+      const row = document.createElement('article');
+      row.className = inCart ? 'cart_item' : 'inventory_item';
+      row.dataset.test = 'inventory-item';
+      row.innerHTML = '<strong data-test="inventory-item-name"></strong>' +
+                      '<span data-test="inventory-item-price"></span>';
+      row.children[0].textContent = name;
+      row.children[1].textContent = '$' + products[name].toFixed(2);
+      if (!inCart) {
+        const button = document.createElement('button');
+        const added = () => {
+          button.textContent = 'В корзине';
+          button.disabled = true;
+        };
+        button.textContent = 'Add to cart';
+        if (cart.items.includes(name)) added();
+        button.onclick = async () => {
+          try {
+            const result = await request('cart', {
+              method: 'POST', headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({name})
+            });
+            showCount(result.items.length);
+            added();
+          } catch (error) { showError(error); }
+        };
+        row.append(button);
+      }
+      items.append(row);
+    }
+    items.dataset.test = inCart ? 'cart-list' : 'inventory-list';
+    if (inCart) {
+      if (!cart.items.length) items.textContent = 'Корзина пуста';
+      items.insertAdjacentHTML('afterend', '<a id="continue-shopping" href="/">К каталогу</a>');
+    }
+  }
+  render().catch(showError);
+</script>
+</html>

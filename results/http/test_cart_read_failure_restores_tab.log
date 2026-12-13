@@ -1,0 +1,6 @@
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": []}
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": []}
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": []}

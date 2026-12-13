@@ -1,0 +1,10 @@
+=========================== short test summary info ============================
+PASSED tests/test_api.py::test_cart_read_failure_restores_tab
+PASSED tests/test_architecture.py::test_driver_only_constructors
+PASSED tests/test_architecture.py::test_timeout_changes_for_existing_pages
+PASSED tests/test_architecture.py::test_device_cannot_change_mid_session
+PASSED tests/test_architecture.py::test_lazy_collection
+PASSED tests/test_architecture.py::test_input_and_click[WebElement]
+PASSED tests/test_architecture.py::test_input_and_click[ElementProxy]
+PASSED tests/test_shop.py::test_cart_keeps_order_and_catalog_state
+8 passed, 29 deselected in 9.88s

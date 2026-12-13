@@ -1,0 +1,6 @@
+Sauce Labs Backpack: $29.99
+Sauce Labs Bike Light: $9.99
+Sauce Labs Bolt T-Shirt: $15.99
+{'content': 390, 'height': 844, 'scale': 3, 'touch': 1, 'width': 390}
+Корзина: ['Sauce Labs Bike Light', 'Sauce Labs Backpack']
+Сортировка: hilo, прокрутка: 200 -> 200 px

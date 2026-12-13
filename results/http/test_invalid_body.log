@@ -1,0 +1,2 @@
+API POST /api/cart -> 400 {"error": "Expected product name"}
+API GET  /api/cart -> 200 {"items": []}

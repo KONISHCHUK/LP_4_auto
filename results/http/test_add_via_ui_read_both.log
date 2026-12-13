@@ -1,0 +1,14 @@
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": []}
+API GET  /api/products/Sauce Labs Backpack -> 200 {"name": "Sauce Labs Backpack", "price": 29.99}
+API GET  /api/cart -> 200 {"items": []}
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": []}
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": []}
+UI  POST /api/cart -> 201 {"items": ["Sauce Labs Backpack"]}
+API GET  /api/cart -> 200 {"items": ["Sauce Labs Backpack"]}
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": ["Sauce Labs Backpack"]}
+UI  GET  /api/products -> 200 {"Sauce Labs Backpack": 29.99, "Sauce Labs Bike Light": 9.99, "Sauce Labs Bolt T-Shirt": 15.99}
+UI  GET  /api/cart -> 200 {"items": ["Sauce Labs Backpack"]}

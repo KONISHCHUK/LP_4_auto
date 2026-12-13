@@ -1,0 +1,3 @@
+API POST /api/cart -> 201 {"items": ["Sauce Labs Backpack"]}
+API POST /api/cart -> 409 {"error": "Already in cart"}
+API GET  /api/cart -> 200 {"items": ["Sauce Labs Backpack"]}
